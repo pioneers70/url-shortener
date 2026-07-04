@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Links;
 use App\Filament\Resources\Links\Pages\CreateLink;
 use App\Filament\Resources\Links\Pages\ListLinks;
 use App\Filament\Resources\Links\Pages\ViewLink;
+use App\Filament\Resources\Links\RelationManagers\ClicksRelationManager;
 use App\Filament\Resources\Links\Schemas\LinkForm;
 use App\Filament\Resources\Links\Tables\LinksTable;
 use App\Models\Link;
@@ -40,7 +41,7 @@ class LinkResource extends Resource
     public static function getRelations(): array
     {
         return [
-            //
+            ClicksRelationManager::class,
         ];
     }
 
