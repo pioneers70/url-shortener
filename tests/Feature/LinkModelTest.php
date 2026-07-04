@@ -45,4 +45,18 @@ class LinkModelTest extends TestCase
             $link->short_url
         );
     }
+
+    public function test_deleting_a_link_cascades_to_its_clicks(): void
+    {
+        $user = User::factory()->create();
+        $link = Link::create([
+            'user_id' => $user->id,
+            'original_url' => 'https://example.com/page',
+        ]);
+        $click = $link->clicks()->create(['ip_address' => '203.0.113.9']);
+
+        $link->delete();
+
+        $this->assertDatabaseMissing('clicks', ['id' => $click->id]);
+    }
 }

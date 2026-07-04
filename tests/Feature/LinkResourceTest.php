@@ -52,4 +52,38 @@ class LinkResourceTest extends TestCase
             'original_url' => 'https://example.com/created-in-cabinet',
         ]);
     }
+
+    public function test_user_gets_404_viewing_another_users_link_directly(): void
+    {
+        $owner = User::factory()->create();
+        $otherUser = User::factory()->create();
+
+        $otherLink = Link::create([
+            'user_id' => $otherUser->id,
+            'original_url' => 'https://example.com/not-mine',
+        ]);
+
+        $this->actingAs($owner);
+
+        $response = $this->get(LinkResource::getUrl('view', ['record' => $otherLink]));
+
+        $response->assertNotFound();
+    }
+
+    public function test_creating_a_link_rejects_a_schemeless_url(): void
+    {
+        $user = User::factory()->create();
+        $this->actingAs($user);
+
+        Livewire::test(\App\Filament\Resources\Links\Pages\CreateLink::class)
+            ->fillForm([
+                'original_url' => 'example.com/no-scheme',
+            ])
+            ->call('create')
+            ->assertHasFormErrors(['original_url']);
+
+        $this->assertDatabaseMissing('links', [
+            'original_url' => 'example.com/no-scheme',
+        ]);
+    }
 }

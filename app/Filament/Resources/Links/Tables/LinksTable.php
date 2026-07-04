@@ -28,9 +28,6 @@ class LinksTable
                     ->label('Создана')
                     ->dateTime(),
             ])
-            ->filters([
-                //
-            ])
             ->recordActions([
                 ViewAction::make(),
                 DeleteAction::make(),
